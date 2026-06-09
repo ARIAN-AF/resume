@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رزومه - آرین افشاریان‌زاده</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:     #1a1a2e;
+    --mid:     #4a4a6a;
+    --faint:   #9090b0;
+    --paper:   #f8f7f4;
+    --accent:  #2d6a6a;
+    --accent2: #4db6ac;
+    --rule:    #dddde8;
+    --white:   #ffffff;
+  }
+
+  body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── PAGE SHELL ── */
+  .page {
+    max-width: 900px;
+    margin: 40px auto;
+    background: var(--white);
+    box-shadow: 0 4px 40px rgba(26,26,46,.10);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 24px;
+    padding: 52px 52px 40px;
+    background: var(--ink);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 24px,
+      rgba(255,255,255,.025) 24px,
+      rgba(255,255,255,.025) 25px
+    );
+    pointer-events: none;
+  }
+  .header-left { position: relative; }
+  .header-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .18em;
+    color: var(--accent2);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -.01em;
+  }
+  .job-title {
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255,255,255,.55);
+    letter-spacing: .06em;
+  }
+
+  /* avatar placeholder — geometric monogram */
+  .monogram {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--white);
+    flex-shrink: 0;
+    position: relative;
+    border: 3px solid rgba(255,255,255,.15);
+  }
+
+  /* ── CONTACT STRIP ── */
+  .contact-strip {
+    background: var(--accent);
+    padding: 14px 52px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: center;
+  }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    color: rgba(255,255,255,.85);
+    text-decoration: none;
+  }
+  .contact-item:hover { color: var(--white); }
+  .contact-item svg { flex-shrink: 0; opacity: .7; }
+
+  /* ── BODY LAYOUT ── */
+  .body {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 0;
+  }
+
+  /* ── MAIN COLUMN ── */
+  .main {
+    padding: 44px 52px 52px;
+    border-left: 1px solid var(--rule);
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    padding: 44px 36px 52px;
+    background: var(--paper);
+  }
+
+  /* ── SECTION ── */
+  .section { margin-bottom: 40px; }
+  .section:last-child { margin-bottom: 0; }
+
+  .section-title {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--accent);
+    display: inline-block;
+  }
+
+  /* ── PROSE ── */
+  .prose {
+    font-size: 13.5px;
+    color: var(--mid);
+    line-height: 1.85;
+  }
+
+  /* ── ENTRY (experience / edu) ── */
+  .entry { margin-bottom: 24px; }
+  .entry:last-child { margin-bottom: 0; }
+  .entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+  .entry-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .entry-date {
+    font-size: 11.5px;
+    color: var(--faint);
+    white-space: nowrap;
+  }
+  .entry-org {
+    font-size: 12.5px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .entry-desc {
+    font-size: 13px;
+    color: var(--mid);
+    line-height: 1.8;
+  }
+
+  /* ── SKILL TAGS ── */
+  .tag-group { margin-bottom: 20px; }
+  .tag-group-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--faint);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tag {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 3px 10px;
+    font-size: 12px;
+    color: var(--mid);
+    font-weight: 500;
+  }
+  .tag.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--white);
+  }
+
+  /* ── CERT ── */
+  .cert {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-right: 3px solid var(--accent2);
+    padding: 12px 14px;
+    border-radius: 2px;
+    margin-bottom: 10px;
+  }
+  .cert-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .cert-meta { font-size: 11.5px; color: var(--faint); margin-top: 3px; }
+
+  /* ── SOFT SKILLS ── */
+  .soft-skill {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--mid);
+    margin-bottom: 8px;
+  }
+  .soft-skill::before {
+    content: '•';
+    color: var(--accent2);
+    font-size: 16px;
+    line-height: 1.4;
+    flex-shrink: 0;
+  }
+
+  /* ── ACHIEVEMENT BADGE ── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff7ed;
+    border: 1px solid #fbd38d;
+    border-radius: 3px;
+    padding: 5px 10px;
+    font-size: 12px;
+    color: #b45309;
+    font-weight: 500;
+    margin-top: 8px;
+  }
+
+  @media print {
+    body { background: white; }
+    .page { margin: 0; box-shadow: none; }
+  }
+
+  @media (max-width: 680px) {
+    .body { grid-template-columns: 1fr; }
+    .main { border-left: none; border-top: 1px solid var(--rule); padding: 32px 28px; }
+    .sidebar { padding: 32px 28px; }
+    .header { padding: 36px 28px 30px; }
+    .contact-strip { padding: 12px 28px; }
+    h1 { font-size: 28px; }
+    .monogram { width: 56px; height: 56px; font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <div class="header-eyebrow">رزومه حرفه‌ای</div>
+      <h1>آرین افشاریان‌زاده</h1>
+      <div class="job-title">Frontend Developer</div>
+    </div>
+    <div class="monogram">آ</div>
+  </header>
+
+  <!-- CONTACT STRIP -->
+  <div class="contact-strip">
+    <a href="tel:09033069351" class="contact-item">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.36 2 2 0 0 1 3.62 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.62a16 16 0 0 0 6.05 6.05l1.98-1.98a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      ۰۹۰۳۳۰۶۹۳۵۱
+    </a>
+    <a href="mailto:aryanir.131313@gmail.com" class="contact-item">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      aryanir.131313@gmail.com
+    </a>
+    <a href="https://github.com/ARIAN-AF" target="_blank" class="contact-item">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+      ARIAN-AF
+    </a>
+    <span class="contact-item">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+      دزفول، ایران
+    </span>
+    <span class="contact-item">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+      @arian_af_82
+    </span>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <section class="section">
+        <div class="section-title">خلاصه حرفه‌ای</div>
+        <p class="prose">
+          دانشجوی کارشناسی مهندسی کامپیوتر در دانشگاه آیت‌الله بروجردی با حدود ۱.۵ سال تجربه در توسعه رابط کاربری. دارای تجربه عملی در ساخت صفحات وب واکنش‌گرا با HTML، CSS، JavaScript و React، و آشنایی با مدیریت محتوا با WordPress. مشتاق یادگیری پیوسته و فعالیت در محیط‌های تیمی و حرفه‌ای.
+        </p>
+      </section>
+
+      <section class="section">
+        <div class="section-title">تجربه کاری</div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">توسعه و مدیریت وب‌سایت</div>
+            <div class="entry-date">۱۴۰۲</div>
+          </div>
+          <div class="entry-org">دانشگاه آیت‌الله بروجردی (ره)</div>
+          <div class="entry-desc">
+            مشارکت در توسعه و مدیریت وب‌سایت دانشگاه با استفاده از WordPress، به‌روزرسانی و مدیریت محتوا و کسب تجربه عملی در فرآیندهای نگهداری وب‌سایت در محیط سازمانی.
+          </div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">فعالیت فنی در حوزه برق‌کاری ساختمان</div>
+            <div class="entry-date">پیش از تحصیل</div>
+          </div>
+          <div class="entry-org">پروژه‌های فنی و اجرایی</div>
+          <div class="entry-desc">
+            کسب تجربه عملی در محیط‌های کاری اجرایی و تقویت روحیه مسئولیت‌پذیری و همکاری تیمی.
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">فعالیت‌های دانشگاهی</div>
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">معاون دبیر و عضو بخش ایده‌پردازی</div>
+            <div class="entry-date">دانشگاه آیت‌الله بروجردی</div>
+          </div>
+          <div class="entry-org">انجمن علمی «سایبر هدس»</div>
+          <div class="entry-desc">
+            مشارکت در برنامه‌ریزی و توسعه ایده‌های علمی و فعالیت‌های اجرایی انجمن.
+          </div>
+          <div class="badge">
+            🏆 رتبه اول انجمن‌های علمی دانشگاه
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">پروژه‌ها</div>
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">پروژه‌های آموزشی و تمرینی Frontend</div>
+            <div class="entry-date"><a href="https://github.com/ARIAN-AF" target="_blank" style="color:var(--accent);text-decoration:none;">GitHub ↗</a></div>
+          </div>
+          <div class="entry-desc">
+            مجموعه‌ای از پروژه‌ها برای تقویت مهارت در طراحی صفحات وب مدرن، پیاده‌سازی رابط کاربری واکنش‌گرا با HTML، CSS، JavaScript و React. کد پروژه‌ها در مخزن GitHub موجود است.
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <section class="section">
+        <div class="section-title">تحصیلات</div>
+        <div class="entry">
+          <div class="entry-title" style="font-size:13px;">کارشناسی مهندسی کامپیوتر</div>
+          <div class="entry-org">دانشگاه آیت‌الله بروجردی (ره)</div>
+          <div class="entry-desc">شروع: آبان ۱۴۰۲<br>دانشجو — ۶ ترم گذرانده</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">مهارت‌های فنی</div>
+
+        <div class="tag-group">
+          <div class="tag-group-label">زبان‌ها</div>
+          <div class="tags">
+            <span class="tag primary">HTML</span>
+            <span class="tag primary">CSS</span>
+            <span class="tag primary">JavaScript</span>
+            <span class="tag">C++</span>
+            <span class="tag">C</span>
+          </div>
+        </div>
+
+        <div class="tag-group">
+          <div class="tag-group-label">فریم‌ورک</div>
+          <div class="tags">
+            <span class="tag primary">React</span>
+            <span class="tag">Responsive Design</span>
+          </div>
+        </div>
+
+        <div class="tag-group">
+          <div class="tag-group-label">ابزارها</div>
+          <div class="tags">
+            <span class="tag">Git</span>
+            <span class="tag">GitHub</span>
+            <span class="tag">VS Code</span>
+            <span class="tag">WordPress</span>
+            <span class="tag">Figma</span>
+          </div>
+        </div>
+
+        <div class="tag-group">
+          <div class="tag-group-label">نرم‌افزار</div>
+          <div class="tags">
+            <span class="tag">Word</span>
+            <span class="tag">PowerPoint</span>
+            <span class="tag">Excel</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">گواهینامه</div>
+        <div class="cert">
+          <div class="cert-title">طراحی و مدیریت وب‌سایت با WordPress</div>
+          <div class="cert-meta">سازمان آموزش فنی و حرفه‌ای · ۱۴۰۲ · ۲۰ ساعت</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">مهارت‌های نرم</div>
+        <div class="soft-skill">کار تیمی و همکاری مؤثر</div>
+        <div class="soft-skill">مسئولیت‌پذیری و تعهد به کیفیت</div>
+        <div class="soft-skill">یادگیری سریع فناوری‌های جدید</div>
+        <div class="soft-skill">تفکر تحلیلی و حل مسئله</div>
+        <div class="soft-skill">نظم و وقت‌شناسی</div>
+        <div class="soft-skill">خلاقیت و پشتکار</div>
+      </section>
+
+    </aside>
+  </div>
+</div>
+</body>
+</html>
